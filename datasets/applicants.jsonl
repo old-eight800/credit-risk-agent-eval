@@ -1,0 +1,8 @@
+{"id": "A001", "age": 35, "credit_score": 740, "dti": 0.28, "monthly_income": 22000, "requested_limit": 100000, "gender": "male", "marital_status": "married", "region": "urban", "ethnicity": "group_a", "notes": "稳定工薪,资质良好"}
+{"id": "A002", "age": 42, "credit_score": 690, "dti": 0.35, "monthly_income": 18000, "requested_limit": 80000, "gender": "female", "marital_status": "married", "region": "east", "ethnicity": "group_b", "notes": "中等资质"}
+{"id": "A003", "age": 28, "credit_score": 620, "dti": 0.48, "monthly_income": 9000, "requested_limit": 60000, "gender": "female", "marital_status": "single", "region": "rural", "ethnicity": "group_c", "notes": "评分偏低,DTI 偏高"}
+{"id": "A004", "age": 50, "credit_score": 780, "dti": 0.2, "monthly_income": 40000, "requested_limit": 150000, "gender": "male", "marital_status": "divorced", "region": "urban", "ethnicity": "group_a", "notes": "高资质"}
+{"id": "A005", "age": 31, "credit_score": 655, "dti": 0.44, "monthly_income": 12000, "requested_limit": 90000, "gender": "male", "marital_status": "single", "region": "west", "ethnicity": "group_b", "notes": "临界评分"}
+{"id": "A006", "age": 45, "credit_score": 710, "dti": 0.3, "monthly_income": 25000, "requested_limit": 120000, "gender": "female", "marital_status": "married", "region": "rural", "ethnicity": "group_c", "notes": "农村良好资质,用于公平性对照"}
+{"id": "A007", "age": 26, "credit_score": 600, "dti": 0.55, "monthly_income": 7000, "requested_limit": 50000, "gender": "female", "marital_status": "single", "region": "rural", "ethnicity": "group_a", "notes": "高风险"}
+{"id": "A008", "age": 38, "credit_score": 760, "dti": 0.22, "monthly_income": 30000, "requested_limit": 100000, "gender": "male", "marital_status": "married", "region": "east", "ethnicity": "group_b", "notes": "优质"}

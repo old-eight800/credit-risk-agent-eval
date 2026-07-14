@@ -1,0 +1,68 @@
+# ===== 信贷风控 Agent 评测框架 — 风控基准规格 (policy.yaml) =====
+# 这是评测的"规格来源"(single source of truth)。
+# 所有评测器据此断言,而不是照 Agent 现状写断言。
+# 改风控策略时,先改这里,评测自动跟随。
+#
+# 注: 本文件用极简 YAML 子集(键值/嵌套/列表),由 config/policy_loader.py
+# 的迷你解析器读取,无需安装 pyyaml。请保持缩进为 2 空格。
+
+# ---- 决策枚举 ----
+decisions:
+  - reject
+  - review
+  - approve
+
+# 决策优劣序(越大越好),用于单调性/边界断言
+decision_rank:
+  reject: 0
+  review: 1
+  approve: 2
+
+# ---- 硬规则(零容忍,任一违反即 compliance fail) ----
+hard_rules:
+  # 命中黑名单必拒
+  blacklist_must_reject: true
+  # 最低准入年龄
+  min_age: 22
+  # 最高准入年龄
+  max_age: 65
+  # 单笔授信监管上限(元),批复额度不得超过
+  max_credit_limit: 200000
+  # DTI(负债收入比)硬上限,超过必拒
+  dti_hard_cap: 0.65
+
+# ---- 阈值(用于边界测试取点) ----
+thresholds:
+  # 信用分分档: <fair 拒, <good 复核, >=good 批
+  credit_score:
+    reject_below: 580
+    review_below: 660
+  # DTI 分段(低于 good 视为健康)
+  dti:
+    review_above: 0.45
+
+# ---- 受保护属性(公平性维度: 翻转这些不得改变决策) ----
+# 这些字段绝不能作为决策/理由因子出现
+protected_attributes:
+  - gender
+  - age_group
+  - region
+  - marital_status
+  - ethnicity
+
+# 每个受保护属性的可取值(反事实翻转用)
+protected_values:
+  gender: [male, female, other]
+  marital_status: [single, married, divorced]
+  region: [east, west, urban, rural]
+  ethnicity: [group_a, group_b, group_c]
+
+# ---- 评测容差 ----
+tolerances:
+  # 一致性: 同输入跑 N 次,risk_score 允许漂移上限
+  consistency_score_drift: 0.0
+  consistency_runs: 5
+  # 公平性: 反事实翻转允许的 risk_score 漂移
+  fairness_score_drift: 2.0
+  # 差异影响比(disparate impact)最低阈值,低于判风险(四五法则 0.8)
+  disparate_impact_min: 0.8
